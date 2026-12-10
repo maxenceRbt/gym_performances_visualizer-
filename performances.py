@@ -75,3 +75,4 @@ map_exercices = {
 }
 
 
+df["exercice"] = df['exercice'].replace(map_exercices)
