@@ -31,4 +31,5 @@ date_seance,type_seance,exercice,num_serie,charge_kg,repetitions,rpe
 2026-12-10,dos/triceps,Tirage horizontal ,3,68,6,9
 2026-12-10,dos/triceps,Pushdown triceps ,1,27,10,7
 2026-12-10,dos/triceps,Pushdown triceps ,2,30,6,9
-2026-12-10,dos/triceps,Pushdown triceps ,3,30,6,9
+2026-12-10,dos/triceps                  ,Pushdown triceps ,3,30,6,9
+,,,,,,
