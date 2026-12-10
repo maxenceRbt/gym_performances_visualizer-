@@ -15,4 +15,63 @@ for col in columns:
     print(df[col].unique())
     print('---------------------------------')
 
+# Uniformisation des noms de mes exercices
+df["exercice"] = df["exercice"].str.lower()
+
+map_exercices = {
+    "traction" : "Tractions",
+    "tractions" : "Tractions",
+    "traction pdc": "Tractions",
+    "rowing barre": "Rowing",
+    "rowing": "Rowing",
+    "leg curl": "Leg Curl",
+    "leg curl assis": "Leg Curl",
+    "curl incliné": "Curl Incliné",
+    "curl incline": "Curl Incliné",
+    "pushdown triceps": "Pushdown Triceps",
+    "tirage triceps": "Pushdown Triceps",
+    "triceps poulie haute": "Pushdown Triceps",
+    "pushdown": "Pushdown Triceps",
+    "tirage triceps poulie haute": "Pushdown Triceps",
+    "tirage triceps poulie basse": "Tirage Triceps poulie basse",
+    "triceps poulie basse": "Tirage Triceps poulie basse",
+    "triceps basse": "Tirage Triceps poulie basse",
+    "squat": "Squat",
+    "tirage horizontal": "Tirage Horizontal",
+    "hammer curl": "Hammer Curl",
+    "hammer": "Hammer Curl",
+    "developpe militaire": "Developpé Militaire",
+    "développé militaire": "Developpé Militaire",
+    "dev mili": "Developpé Militaire",
+    "dev militaire": "Developpé Militaire",
+    "strict press": "Developpé Militaire",
+    "develope militaire": "Developpé Militaire",
+    "elevations laterales": "Elévations Latérales",
+    "élévations latérales": "Elévations Latérales",
+    "dc haltère": "Développé couché haltère",
+    "dc": "Développé couché barre",
+    "dc barre": "Développé couché barre",
+    "pec fly": "Pec Fly",
+    "chest press": "Incline Chest Press",
+    "chest press incliné": "Incline Chest Press",
+    "dips": "Dips",
+    "developpe incline": "Développé incliné",
+    "développé incliné": "Développé incliné",
+    "tirage vertical": "Tirage Vertical",
+    "pulldown": "Tirage Vertical",
+    "larry scott": "Curl Pupitre",
+    "larry": "Curl Pupitre",
+    "curl pupitre": "Curl Pupitre",
+    "presse": "Presse",
+    "leg extension": "Leg Extension",
+    "oblique": "Tirage Oblique Poulie",
+    "face pull": "Face Pull",
+    "face pull debout": "Face Pull",
+    "sulek curl": "Sulek Curl",
+    "front raises": "Front Raises Poulie",
+    "bayesian curl": "Bayesian Curl",
+    "skull crusher": "Barre Au Front",
+    "barre au front": "Barre Au Front"
+}
+
 
