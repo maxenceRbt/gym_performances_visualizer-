@@ -18,6 +18,8 @@ for col in columns:
 # Uniformisation des noms de mes exercices
 df["exercice"] = df["exercice"].str.lower()
 
+print(df['exercice'])
+
 map_exercices = {
     "traction" : "Tractions",
     "tractions" : "Tractions",
@@ -40,15 +42,19 @@ map_exercices = {
     "tirage horizontal": "Tirage Horizontal",
     "hammer curl": "Hammer Curl",
     "hammer": "Hammer Curl",
-    "developpe militaire": "Developpé Militaire",
-    "développé militaire": "Developpé Militaire",
+    "developpe militaire": "Développé Militaire",
+    "développé militaire": "Développé Militaire",
+    "developpé militaire": "Développé Militaire",
     "dev mili": "Developpé Militaire",
     "dev militaire": "Developpé Militaire",
     "strict press": "Developpé Militaire",
     "develope militaire": "Developpé Militaire",
     "elevations laterales": "Elévations Latérales",
     "élévations latérales": "Elévations Latérales",
-    "dc haltère": "Développé couché haltère",
+    "dc haltères": "Développé couché haltères",
+    "dc haltère": "Développé couché haltères",
+    "dc haltere": "Développé couché haltères",
+    "dc halteres": "Développé couché haltères",
     "dc": "Développé couché barre",
     "dc barre": "Développé couché barre",
     "pec fly": "Pec Fly",
@@ -76,3 +82,5 @@ map_exercices = {
 
 
 df["exercice"] = df['exercice'].replace(map_exercices)
+
+print(df['exercice'])
