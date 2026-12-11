@@ -9,16 +9,16 @@ columns = df.columns.tolist()
 
 #Suppression des espaces inutiles
 for col in columns:
-    print(col)
-    print(df[col].unique())
+    # print(col)
+    # print(df[col].unique())
     df[col] = df[col].astype(str).str.strip()
-    print(df[col].unique())
-    print('---------------------------------')
+    # print(df[col].unique())
+    # print('---------------------------------')
 
 # Uniformisation des noms de mes exercices
 df["exercice"] = df["exercice"].str.lower()
 
-print(df['exercice'])
+# print(df['exercice'])
 
 map_exercices = {
     "traction" : "Tractions",
@@ -83,4 +83,29 @@ map_exercices = {
 
 df["exercice"] = df['exercice'].replace(map_exercices)
 
-print(df['exercice'])
+# print(df['exercice'])
+
+#Conversion des colonnes numériques
+numeric_columns = ["charge_kg", "num_serie", "repetitions"]
+print(df[["charge_kg", "repetitions", "num_serie"]].dtypes)
+df["charge_kg"] = df['charge_kg'].str.replace(",", ".")
+
+for col in numeric_columns:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+
+df = df.dropna(subset=numeric_columns)
+
+df["charge_kg"] = df["charge_kg"].astype(float)
+
+df["num_serie"] = df["num_serie"].astype("Int64")
+df["repetitions"] = df["repetitions"].astype("Int64")
+
+
+cond_reps = df["repetitions"] > 0
+cond_charge = df["charge_kg"] >= 0
+cond_serie = df["num_serie"] > 0
+
+df = df[cond_reps & cond_serie & cond_charge].copy()
+
+print(df[["charge_kg", "repetitions", "num_serie"]].dtypes)
+
